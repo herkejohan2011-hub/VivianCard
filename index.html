@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#dceaff">
+  <title>Vivian Herke — Card Control.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+<main class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-name">Vivian Herke</span><span class="brand-subtitle">CARD CONTROL · PERSONAL FINANCE</span></a>
+    <span class="topbar-note"><i></i> Seu espaço financeiro</span>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy"><span class="eyebrow">UM NOVO OLHAR SOBRE SUA FATURA</span>
+      <h1>Money, made<br><em>more mindful.</em></h1><p>Organização leve. Escolhas mais conscientes.</p>
+    </div>
+    <div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div><div class="hero-sparkle">✳</div>
+    <div class="hero-footer"><span>VIVIAN HERKE</span><span>FINANCIAL OVERVIEW&nbsp; ✧</span></div>
+  </section>
+
+  <section class="month-row">
+    <div><span class="eyebrow muted">VISÃO MENSAL</span><h2 id="month-title">Mês</h2></div>
+    <div class="month-controls"><button class="icon-button" id="prev-month" aria-label="Mês anterior">←</button><button class="icon-button" id="next-month" aria-label="Próximo mês">→</button><button class="today-button" id="current-month">Hoje</button></div>
+  </section>
+
+  <section class="summary-grid">
+    <article class="summary-card total-card"><span class="card-label">TOTAL NA FATURA</span><strong id="total-value">R$ 0,00</strong><span class="card-foot">Compras da Vivian + compras da chefe</span><span class="card-decoration">✧</span></article>
+    <article class="summary-card"><span class="card-label">VIVIAN</span><strong id="own-value">R$ 0,00</strong><span class="card-foot">Despesas pessoais</span></article>
+    <article class="summary-card"><span class="card-label">COMPRAS DA CHEFE</span><strong id="boss-value">R$ 0,00</strong><span class="card-foot">Separadas das despesas pessoais</span></article>
+  </section>
+
+  <section class="activity-section">
+    <div class="section-heading"><div><span class="eyebrow muted">ACOMPANHAMENTO</span><h2>Recent activity<span class="heading-period">.</span></h2></div><button class="primary-button" id="open-modal"><span>＋</span> Nova compra</button></div>
+    <div class="filter-row"><button class="filter-button active" data-filter="all">Todas</button><button class="filter-button" data-filter="own">Vivian</button><button class="filter-button" data-filter="boss">Chefe</button></div>
+    <div class="transaction-list" id="transaction-list"><div class="empty-state"><span>✧</span><strong>Seu histórico começa aqui</strong><p>Adicione sua primeira compra para acompanhar a fatura.</p></div></div>
+  </section>
+
+  <section class="bottom-note"><span class="note-star">✳</span><p><strong>Pequenos detalhes, mais clareza.</strong><br>Suas compras ficam organizadas mês a mês.</p><button class="text-button" id="export-data">Exportar dados ↗</button></section>
+  <footer>VIVIAN HERKE <span>·</span> CARD CONTROL <span>·</span> MADE WITH CARE</footer>
+</main>
+
+<div class="modal-backdrop" id="purchase-modal" aria-hidden="true">
+  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-header"><div><span class="eyebrow muted">NOVO LANÇAMENTO</span><h2 id="modal-title">Nova compra<span>.</span></h2><p>Preencha os detalhes da despesa.</p></div><button class="close-button" id="close-modal" aria-label="Fechar">×</button></div>
+    <form id="purchase-form">
+      <input type="hidden" id="purchase-id">
+      <label class="field full"><span>Descrição da compra</span><input id="description" maxlength="70" placeholder="Ex.: Supermercado, farmácia..." required></label>
+      <div class="form-grid">
+        <label class="field"><span>Categoria</span><select id="category"><option>Alimentação</option><option>Uber</option><option>Roupa</option><option>Gasolina</option><option>Mercado</option><option>Farmácia</option><option>Serviços</option><option>Cuidados pessoais</option><option>Outro</option></select></label>
+        <div class="field"><span>Compra de quem?</span><div class="owner-options"><label class="owner-option"><input type="radio" name="person" value="own" checked><span>♡ Vivian</span></label><label class="owner-option"><input type="radio" name="person" value="boss"><span>✧ Chefe</span></label></div></div>
+        <label class="field full hidden" id="boss-name-field"><span>Nome da chefe</span><input id="boss-name" maxlength="60" placeholder="Nome da chefe"></label>
+        <label class="field"><span>Valor total (R$)</span><input id="amount" type="number" min="0.01" max="9999999" step="0.01" placeholder="0,00" required></label>
+        <label class="field"><span>Data da compra</span><input id="date" type="date" required></label>
+        <label class="field full"><span>Parcelamento</span><select id="installments"><option value="1">À vista (1x)</option><option value="2">2 vezes</option><option value="3">3 vezes</option><option value="4">4 vezes</option><option value="5">5 vezes</option><option value="6">6 vezes</option><option value="7">7 vezes</option><option value="8">8 vezes</option><option value="9">9 vezes</option><option value="10">10 vezes</option><option value="11">11 vezes</option><option value="12">12 vezes</option></select></label>
+      </div>
+      <p class="form-hint">Cada parcela será distribuída automaticamente na fatura do mês correspondente.</p>
+      <div class="modal-actions"><button type="button" class="secondary-button" id="cancel-modal">Cancelar</button><button type="submit" class="primary-button" id="save-button">Salvar compra</button></div>
+    </form>
+  </section>
+</div>
+<script src="app.js"></script>
+</body></html>
